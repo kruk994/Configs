@@ -42,6 +42,11 @@ README.md
 .config/autostart/keyboard-pl.desktop
 {{ end -}}
 
+# ── Homiq test copy fetch: only the Mac (YubiKey for pve and the devbox) ──
+{{ if ne .machine "macos" -}}
+.local/bin/homiq-kopia
+{{ end -}}
+
 # ── YubiKey git key in the agent: only the Omarchy laptop ─────────────────
 # macOS loads the key from ~/.zshrc (Homebrew agent), the 42 machines from
 # kampus-start, the devbox gets it forwarded. ~/.ssh is otherwise unmanaged.
