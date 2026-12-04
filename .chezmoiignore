@@ -74,3 +74,8 @@ README.md
 .local/share/star-wars-themes/*/icons.theme
 .local/share/star-wars-themes/*/preview.jpg
 {{- end }}
+
+# ── SwiftBar (pasek menu): tylko macOS ─────────────────────────────────────
+{{ if ne .machine "macos" -}}
+.config/swiftbar
+{{ end -}}

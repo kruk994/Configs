@@ -1,0 +1,10 @@
+{{ if eq .machine "macos" -}}
+#!/bin/bash
+# SwiftBar (pasek menu): katalog wtyczek z chezmoi. Sam SwiftBar instaluje właściciel: brew install --cask swiftbar
+# wtyczki: {{ include "dot_config/swiftbar/executable_mac-czuwa.10s.sh" | sha256sum }}
+if [ -d /Applications/SwiftBar.app ]; then
+  defaults write com.ameba.SwiftBar PluginDirectory "$HOME/.config/swiftbar"
+  pgrep -x SwiftBar >/dev/null && osascript -e 'tell application "SwiftBar" to quit' && sleep 1
+  open -a SwiftBar
+fi
+{{ end -}}
