@@ -96,3 +96,6 @@ tab_bar_right = [{ type = "zoom" }, { type = "hostname" }]
 window_title = "{hostname}: {workspace}"
 status_indicators = "symbols"
 show_agent_labels_on_pane_borders = false
+
+[ui.sound]
+enabled = false
